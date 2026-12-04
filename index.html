@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Joias</title>
+<meta name="description" content="Clássicos +30 anos e placa preta com procedência. Compra, venda, consignação e pré-compra em SP, com envio para todo o Brasil.">
+<meta property="og:title" content="Auto Joias · Clássicos com procedência">
+<meta property="og:description" content="Clássicos +30 anos e placa preta. Pix, 18x no cartão ou troca. SP, envio para todo o Brasil.">
+<meta name="theme-color" content="#1c3346">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Assinatura Auto Joias em creme sobre azul petróleo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+<style>
+  /* Protótipo B, "Saia e blusa": a página pintada em duas cores como um carro dos anos 50.
+     Capô em azul petróleo com a assinatura, um friso de cromo na divisa e a carroceria em creme com os links. */
+  :root {
+    --petroleo: #1c3346;
+    --petroleo-press: #152a3b;
+    --papel: #efe8da;
+    --papel-press: #e5dccb;
+    --muted-escuro: #aebbc6;
+    --muted-claro: #55687a;
+    --line-claro: #cfc5b3;
+    --cromo: #a7adb2;
+    --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--papel);
+    color: var(--petroleo);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .capo { background: var(--petroleo); color: var(--papel); }
+  .capo-in {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 56px 24px 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 22px;
+  }
+  .marca { margin: 0; line-height: 0; }
+  .marca svg { width: min(340px, 86vw); height: auto; display: block; }
+  .lema { margin: 0; max-width: 30ch; color: var(--muted-escuro); font-size: 15px; text-wrap: balance; }
+
+  /* O friso: uma lança de cromo que afina para a direita, como o friso lateral de um Bel Air. Cor chapada, sem degradê. */
+  .friso { display: block; width: 100%; height: 16px; background: linear-gradient(var(--petroleo) 50%, var(--papel) 50%); }
+  .friso svg { display: block; width: 100%; height: 16px; }
+
+  main {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 28px 20px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .principal {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 72px;
+    padding: 14px 20px;
+    border-radius: 6px;
+    background: var(--petroleo);
+    color: var(--papel);
+    text-decoration: none;
+    transition: transform 160ms var(--ease-out), background-color 160ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .principal svg { flex: none; width: 24px; height: 24px; }
+  .principal .t { display: flex; flex-direction: column; }
+  .principal b { font-size: 17px; font-weight: 600; line-height: 1.3; }
+  .principal small { font-size: 13px; color: var(--muted-escuro); }
+  .principal .seta { margin-left: auto; width: 18px; height: 18px; }
+
+  .lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-claro); }
+  .lista li { border-bottom: 1px solid var(--line-claro); }
+  .linha {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 68px;
+    padding: 12px 4px;
+    color: var(--petroleo);
+    text-decoration: none;
+    transition: transform 160ms var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .linha svg { flex: none; width: 22px; height: 22px; }
+  .linha .t { display: flex; flex-direction: column; min-width: 0; }
+  .linha b { font-size: 16px; font-weight: 600; line-height: 1.3; }
+  .linha small { font-size: 13px; color: var(--muted-claro); line-height: 1.35; }
+  .linha .seta { margin-left: auto; width: 18px; height: 18px; opacity: 0.6; transition: transform 160ms var(--ease-out); }
+  .linha.breve { cursor: default; }
+  .linha.breve b { color: var(--muted-claro); }
+  .etq {
+    margin-left: auto;
+    font-stretch: 125%;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--papel);
+    background: var(--petroleo);
+    padding: 4px 7px 4px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .principal:active, a.linha:active { transform: scale(0.98); }
+  .principal:focus-visible, .linha:focus-visible { outline: 2px solid var(--petroleo); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) {
+    .principal:hover { background: var(--petroleo-press); }
+    a.linha:hover .seta { transform: translateX(3px); opacity: 1; }
+  }
+
+  footer { display: flex; flex-direction: column; gap: 4px; color: var(--muted-claro); font-size: 13px; }
+  footer p { margin: 0; }
+  footer .pg { color: var(--petroleo); font-weight: 600; }
+
+  /* Entrada: tudo já está visível no primeiro quadro; só um deslize curto de 8px. */
+  @keyframes surge { from { transform: translateY(var(--dy, 8px)) scale(var(--s, 1)); } }
+
+  .in { animation: surge 520ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+  .marca.in { --s: 0.96; --dy: 0px; }
+  .lema.in { --d: 110ms; --dy: 6px; }
+
+  .principal.in { --d: 260ms; }
+  .lista li.in:nth-child(1) { --d: 300ms; }
+  .lista li.in:nth-child(2) { --d: 330ms; }
+  .lista li.in:nth-child(3) { --d: 355ms; }
+  footer.in { --d: 380ms; --dy: 0px; }
+  @media (prefers-reduced-motion: reduce) {
+
+    .in { --dy: 0px !important; --s: 1 !important; animation-duration: 200ms; animation-delay: 0ms; }
+    .principal, .linha { transition: background-color 160ms ease; }
+    .principal:active, a.linha:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+<header class="capo">
+  <div class="capo-in">
+    <h1 class="marca in">
+      <svg viewBox="30 10 945 350" role="img" aria-label="Auto Joias"><path fill="#efe8da" d="M 100.5 167.8 C 101.2 167.9 101.8 167.9 102.4 167.9 C 106.4 167.9 109.5 165.5 113.4 163.8 C 119.0 161.3 128.7 157.8 136.7 157.8 C 140.1 157.8 143.2 158.4 145.5 160.1 C 145.7 160.8 145.8 161.5 145.8 162.3 C 145.8 170.2 134.7 179.7 130.0 185.0 C 117.4 199.4 100.5 216.5 82.6 223.7 C 78.1 225.6 73.3 226.9 68.6 226.9 C 64.2 226.9 59.9 225.7 56.2 222.6 C 53.4 218.8 52.2 214.6 52.2 210.3 C 52.2 204.6 54.4 198.8 58.1 194.2 C 61.2 190.4 65.3 188.3 66.1 183.3 C 64.4 181.7 62.5 181.1 60.5 181.1 C 56.4 181.1 52.0 183.7 48.9 186.2 C 40.0 193.3 38.2 204.0 38.2 214.7 C 38.2 219.2 38.5 223.6 38.7 227.8 C 41.9 231.2 46.1 233.3 49.8 236.1 C 57.4 241.7 64.9 244.2 72.6 244.2 C 81.3 244.2 90.1 241.0 98.9 235.6 C 122.0 221.5 139.1 199.3 154.9 177.7 C 160.2 170.5 166.3 157.9 175.6 155.6 C 177.1 155.2 178.7 155.1 180.3 155.1 C 183.4 155.1 186.5 155.6 189.5 155.6 C 192.2 155.6 194.7 155.3 197.1 155.3 C 200.1 155.3 203.0 155.7 205.8 157.5 C 206.5 159.0 206.7 160.5 206.7 162.1 C 206.7 167.7 203.5 173.7 201.9 178.9 C 198.8 189.6 193.2 203.2 193.2 215.6 C 193.2 219.9 193.9 224.0 195.6 227.9 C 200.1 229.9 205.3 231.8 210.3 231.8 C 213.5 231.8 216.7 231.0 219.5 229.2 C 223.4 223.1 222.8 214.6 224.5 207.6 C 228.2 191.8 232.3 174.1 239.2 159.4 C 241.8 153.8 251.0 147.6 258.4 147.6 C 260.8 147.6 263.0 148.2 264.8 149.7 C 265.5 155.5 262.5 160.3 260.4 165.6 C 254.7 179.6 248.1 196.0 249.3 211.5 C 250.0 221.9 256.5 229.6 266.0 229.6 C 267.8 229.6 269.8 229.3 271.8 228.7 C 281.8 225.8 288.8 210.1 298.3 210.1 C 303.4 214.3 303.4 221.7 307.8 226.7 C 311.6 229.3 315.0 230.4 318.1 230.4 C 329.6 230.4 336.9 215.6 347.6 210.6 C 355.5 212.8 355.8 224.8 363.4 228.8 C 366.4 230.5 369.2 231.2 371.7 231.2 C 383.7 231.2 390.8 215.8 401.9 212.8 C 409.8 216.2 412.4 225.8 420.8 228.8 C 424.1 230.0 427.4 230.6 430.6 230.6 C 448.4 230.6 463.4 213.4 472.3 199.2 C 475.7 193.7 477.8 187.0 482.4 182.4 C 489.7 175.3 500.7 173.2 508.1 165.8 C 510.8 163.1 513.3 159.6 513.3 156.1 C 513.3 154.5 512.8 152.9 511.5 151.3 C 503.4 153.2 499.7 164.0 490.6 163.1 C 484.3 154.3 490.6 141.1 483.0 131.3 C 479.4 126.6 473.9 125.3 468.6 123.3 C 464.3 121.6 460.1 119.2 455.3 119.6 C 433.3 121.1 415.8 150.4 409.1 168.5 C 406.3 176.3 405.2 185.1 401.5 192.5 C 397.8 199.6 389.5 209.8 381.0 209.5 C 378.4 207.7 377.4 204.8 377.4 201.5 C 377.4 194.7 381.5 186.0 383.2 181.1 C 389.7 161.7 397.6 142.6 406.8 124.3 C 410.3 117.4 412.7 107.4 418.9 102.4 C 424.0 98.2 431.6 99.1 437.7 98.6 C 446.6 97.9 455.7 97.3 464.7 97.3 C 469.7 97.3 474.7 97.5 479.7 98.0 C 484.3 98.4 490.0 100.9 495.0 100.9 C 497.2 100.9 499.2 100.4 501.0 99.0 C 501.3 97.9 501.4 96.8 501.4 95.8 C 501.4 88.5 494.3 83.2 487.4 81.2 C 482.5 79.8 477.4 79.3 472.3 79.3 C 465.2 79.3 458.0 80.2 451.2 80.7 C 447.4 80.9 443.3 81.9 439.5 81.9 C 436.9 81.9 434.4 81.4 432.1 80.1 C 431.7 79.0 431.6 78.0 431.6 76.9 C 431.6 70.8 436.9 65.5 436.1 58.9 C 432.6 53.0 426.8 49.7 419.9 49.8 C 404.2 56.6 407.8 83.9 389.9 87.9 C 377.7 90.6 362.5 92.7 348.9 92.7 C 345.8 92.7 342.7 92.6 339.8 92.3 C 336.4 92.0 332.0 90.4 328.2 90.4 C 325.6 90.4 323.4 91.2 321.9 93.5 C 324.1 104.5 335.6 107.0 347.4 107.0 C 355.6 107.0 363.8 105.8 369.2 105.4 C 371.6 105.2 374.2 104.8 376.7 104.8 C 379.7 104.8 382.6 105.4 384.9 107.6 C 385.0 108.4 385.0 109.1 385.0 109.8 C 385.0 117.2 379.7 124.4 377.1 131.1 C 369.1 151.1 360.4 170.5 348.5 188.6 C 344.8 194.3 337.5 207.8 329.5 207.8 C 328.7 207.8 327.9 207.7 327.1 207.4 C 325.8 205.4 325.3 203.3 325.3 201.1 C 325.3 196.1 327.9 190.9 329.4 186.3 C 333.6 173.9 339.3 162.0 345.1 150.4 C 347.8 145.2 351.1 140.4 351.1 134.9 C 351.1 133.2 350.8 131.5 350.0 129.6 C 346.2 124.9 341.7 122.7 335.6 122.6 C 327.3 125.3 325.1 135.2 321.8 142.4 C 314.6 158.5 306.0 174.3 296.4 189.1 C 292.1 195.8 286.1 207.6 277.0 207.2 C 275.0 205.3 274.3 203.0 274.3 200.5 C 274.3 195.8 276.8 190.5 278.0 186.4 C 281.8 173.6 288.0 159.6 294.6 147.9 C 297.8 142.3 302.6 137.2 302.6 130.8 C 302.6 129.8 302.4 128.8 302.2 127.7 C 298.6 123.1 294.7 121.3 290.6 121.3 C 282.1 121.3 273.1 129.1 265.6 133.4 C 262.4 135.3 258.9 137.1 255.5 137.1 C 253.7 137.1 251.9 136.6 250.2 135.3 C 250.0 134.4 249.9 133.4 249.9 132.4 C 249.9 125.3 254.3 117.8 256.6 111.4 C 260.7 100.0 264.9 88.5 269.5 77.4 C 273.0 69.0 277.9 60.2 279.3 51.2 C 279.4 50.4 279.4 49.6 279.4 48.8 C 279.4 37.7 269.3 22.5 258.1 22.4 C 248.1 25.9 239.2 41.7 232.4 49.5 C 215.9 68.5 201.9 89.6 187.0 109.9 C 181.2 117.9 175.7 127.7 168.7 134.6 C 165.3 138.1 161.2 139.0 156.9 139.0 C 152.9 139.0 148.8 138.3 144.8 138.2 C 133.1 138.1 119.7 139.7 110.0 146.7 C 105.0 150.3 99.5 156.7 99.5 163.2 C 99.5 164.7 99.8 166.3 100.5 167.8 Z M 565.9 61.1 C 565.2 71.0 572.4 79.4 582.7 78.5 C 594.2 77.5 606.3 70.1 616.2 64.6 C 619.8 62.6 623.6 59.9 627.7 59.9 C 628.9 59.9 630.1 60.2 631.4 60.7 C 632.0 62.1 632.2 63.4 632.2 64.6 C 632.2 68.7 629.8 72.5 628.2 76.4 C 624.5 85.0 621.1 93.7 617.6 102.3 C 606.5 130.0 593.7 157.1 582.5 184.7 C 575.6 201.6 567.8 223.6 551.8 234.0 C 548.2 236.3 544.9 237.3 541.9 237.3 C 531.6 237.3 525.5 224.8 525.5 213.5 C 525.5 210.9 525.8 208.5 526.4 206.2 C 528.8 197.4 534.1 188.6 541.9 183.6 C 546.7 180.5 552.9 180.8 556.6 176.4 C 555.2 170.6 550.8 168.5 545.5 168.5 C 536.6 168.5 525.2 174.4 520.8 178.6 C 511.0 187.7 506.6 199.5 506.6 211.0 C 506.6 231.8 521.3 251.5 545.5 251.5 C 547.5 251.5 549.6 251.3 551.8 251.1 C 573.3 248.2 587.0 230.5 596.9 212.9 C 617.2 176.7 631.5 135.7 646.6 97.1 C 651.4 85.0 656.6 73.0 661.7 61.0 C 663.9 55.7 666.9 51.0 666.4 45.2 C 663.2 38.6 657.3 36.2 650.9 36.2 C 648.0 36.2 645.1 36.7 642.3 37.4 C 624.3 42.2 607.2 50.2 589.4 55.5 C 582.5 57.5 570.2 55.1 565.9 61.1 Z M 239.5 62.6 C 241.1 64.0 241.7 65.8 241.7 67.9 C 241.7 72.8 238.1 79.0 236.5 83.0 C 231.9 95.2 227.1 107.4 222.4 119.6 C 219.8 126.4 217.9 134.1 213.1 139.7 C 210.3 141.5 205.8 142.5 201.1 142.5 C 195.5 142.5 189.8 141.1 187.1 137.8 C 186.4 130.0 194.2 122.3 198.4 116.1 C 206.4 104.6 214.9 93.5 223.0 82.0 C 227.8 75.2 232.5 67.3 239.5 62.6 Z M 756.5 103.7 C 759.6 106.5 763.1 107.8 766.6 107.8 C 776.4 107.8 785.8 97.8 785.8 87.8 C 785.8 85.1 785.2 82.4 783.7 79.9 C 780.5 76.8 777.0 75.5 773.5 75.5 C 763.8 75.5 754.4 85.7 754.4 95.8 C 754.4 98.5 755.0 101.2 756.5 103.7 Z M 835.8 209.3 C 834.4 207.6 833.9 205.5 833.9 203.4 C 833.9 198.4 836.8 192.7 838.5 188.4 C 842.8 177.1 847.8 165.9 853.5 155.2 C 857.0 148.7 861.9 142.4 861.9 134.8 C 859.0 127.2 854.7 125.7 849.7 125.7 C 846.6 125.7 843.2 126.2 839.8 126.2 C 838.5 126.2 837.2 126.2 835.9 126.0 C 829.1 124.9 824.3 120.8 817.0 121.6 C 794.6 123.9 775.5 147.5 766.2 166.2 C 760.0 178.8 754.1 206.0 737.0 208.2 C 734.8 206.9 734.0 204.8 734.0 202.3 C 734.0 197.6 736.9 191.7 738.3 188.1 C 742.9 176.0 748.7 164.1 755.0 152.7 C 758.2 147.0 762.6 141.3 762.6 134.7 C 762.6 133.9 762.6 133.1 762.4 132.3 C 758.9 126.2 753.3 123.3 746.4 123.1 C 736.2 126.5 730.3 145.7 723.2 153.7 C 720.1 157.3 716.4 162.0 711.5 162.0 C 711.0 162.0 710.5 162.0 710.0 161.8 C 707.8 159.1 707.4 155.8 707.4 152.4 C 707.4 150.3 707.6 148.1 707.6 145.9 C 707.6 144.0 707.5 142.1 707.0 140.3 C 703.5 127.2 688.1 122.1 675.7 121.3 C 664.3 120.5 655.2 130.8 648.3 138.6 C 636.0 152.4 623.3 177.1 623.3 199.2 C 623.3 210.0 626.3 220.2 634.1 228.2 C 639.1 230.5 644.1 231.5 648.8 231.5 C 665.8 231.5 680.4 218.3 689.7 203.5 C 694.1 196.7 699.0 181.0 708.7 181.0 C 709.5 181.0 710.4 181.1 711.3 181.3 C 712.1 182.9 712.5 184.6 712.5 186.2 C 712.5 189.9 710.8 193.6 709.8 197.3 C 708.9 201.1 708.2 205.5 708.2 209.8 C 708.2 220.0 711.8 229.9 724.0 230.3 C 727.8 230.5 731.5 229.5 734.7 227.6 C 741.3 223.9 745.4 217.1 752.3 213.9 C 760.1 215.5 761.5 225.1 768.6 228.3 C 771.3 229.5 773.8 230.0 776.1 230.0 C 787.6 230.0 794.6 217.0 805.2 213.2 C 812.3 215.9 812.8 225.3 819.7 229.2 C 821.7 229.7 823.6 230.0 825.5 230.0 C 832.8 230.0 838.8 225.8 844.5 220.3 C 848.4 216.6 851.8 211.3 857.6 211.4 C 862.3 216.3 861.4 223.7 866.3 228.5 C 871.4 233.4 877.0 235.4 882.8 235.4 C 896.7 235.4 910.8 223.5 916.0 211.1 C 918.7 204.8 917.7 194.9 924.0 191.1 C 935.2 190.7 944.5 202.0 947.2 212.0 C 948.1 215.5 948.6 219.0 948.6 222.5 C 948.6 236.7 941.2 250.2 930.9 260.0 C 899.4 290.1 847.4 292.6 806.6 295.4 C 804.4 295.5 802.2 295.6 799.9 295.6 C 791.0 295.6 782.0 294.5 773.0 294.1 C 726.5 292.0 680.2 283.8 634.4 275.6 C 565.8 263.3 495.6 251.3 425.6 251.3 C 395.0 251.3 364.5 253.6 334.2 259.2 C 289.0 267.5 246.0 284.4 208.7 311.6 C 194.4 322.1 177.8 334.8 169.4 350.9 C 169.7 351.1 170.1 351.2 170.5 351.2 C 174.4 351.2 181.0 343.0 183.5 340.9 C 198.6 328.3 214.9 317.5 232.5 308.7 C 277.4 286.1 325.4 276.3 375.2 272.0 C 389.7 270.7 404.2 270.1 418.7 270.1 C 503.1 270.1 586.3 289.6 668.9 306.0 C 715.7 315.4 764.6 326.2 812.9 326.2 C 822.3 326.2 831.6 325.8 840.9 324.9 C 889.9 320.1 951.0 295.0 960.3 240.6 C 961.1 236.2 961.5 231.9 961.5 227.6 C 961.5 220.9 960.4 214.3 957.5 207.7 C 953.4 198.2 946.7 190.0 937.4 185.3 C 931.5 182.2 924.9 181.3 920.0 176.6 C 916.5 169.8 914.7 159.5 914.7 149.9 C 914.7 144.5 915.3 139.4 916.3 135.3 C 918.1 128.7 924.8 123.1 924.8 116.5 C 924.8 115.2 924.6 113.9 924.0 112.6 C 920.9 109.7 917.6 108.5 914.5 108.5 C 906.4 108.5 899.0 116.3 895.4 124.1 C 884.9 147.4 872.4 168.4 857.7 189.4 C 852.9 196.2 845.1 209.4 835.8 209.3 Z M 826.9 136.6 C 829.2 138.7 830.1 141.0 830.1 143.4 C 830.1 147.9 827.2 152.7 824.9 156.7 C 816.6 171.5 809.0 186.1 798.6 199.6 C 795.1 204.1 790.9 211.1 785.0 211.1 C 783.9 211.1 782.7 210.9 781.6 210.4 C 780.3 208.3 779.8 206.1 779.8 203.8 C 779.8 198.9 782.1 193.7 783.7 189.1 C 789.0 173.3 798.1 158.3 809.3 146.0 C 813.9 140.9 819.6 135.6 826.9 136.6 Z M 691.8 142.0 C 695.0 144.3 696.4 148.9 696.4 153.9 C 696.4 161.0 693.5 168.8 688.8 171.4 C 682.8 171.2 680.2 165.7 680.2 159.6 C 680.2 151.3 684.8 141.8 691.8 142.0 Z M 471.9 144.7 C 474.0 146.6 475.0 150.5 475.0 154.7 C 475.0 161.9 471.9 169.8 465.8 169.2 C 463.3 167.0 462.1 162.7 462.1 158.3 C 462.1 151.4 465.3 144.2 471.9 144.7 Z M 440.8 164.0 C 447.2 164.9 448.0 171.3 451.8 175.6 C 455.0 179.2 459.1 181.1 461.4 185.5 C 461.0 196.5 445.8 216.0 433.1 216.0 C 432.1 216.0 431.0 215.8 430.0 215.5 C 426.9 212.6 426.0 209.0 426.0 205.0 C 426.0 203.4 426.1 201.8 426.3 200.1 C 427.9 188.0 432.5 173.0 440.8 164.0 Z M 662.3 165.5 C 665.8 168.8 667.1 173.4 670.3 176.9 C 674.2 181.1 679.9 182.4 683.0 187.4 C 682.9 198.7 668.0 217.0 655.2 217.0 C 653.9 217.0 652.5 216.8 651.3 216.3 C 646.9 212.9 645.3 208.2 645.3 203.1 C 645.3 194.5 649.9 184.6 652.8 177.6 C 654.9 172.6 656.6 166.7 662.3 165.5 Z M 890.2 167.4 C 891.9 169.9 892.7 172.4 892.7 174.7 C 892.7 182.0 885.6 188.0 877.1 187.4 C 876.6 186.5 876.4 185.4 876.4 184.2 C 876.4 177.2 884.1 166.4 890.2 167.4 Z M 889.3 197.4 C 891.1 199.2 891.9 201.5 891.9 203.8 C 891.9 210.4 885.5 217.5 878.7 217.5 C 878.0 217.5 877.2 217.4 876.5 217.2 C 874.7 215.6 874.0 213.6 874.0 211.6 C 874.0 204.6 882.7 196.8 889.3 197.4 Z "/></svg>
+    </h1>
+    <p class="lema in">Clássicos com mais de 30 anos e placa preta, com procedência. Compra, venda, consignação e pré-compra.</p>
+  </div>
+</header>
+<div class="friso" aria-hidden="true">
+  <svg viewBox="0 0 1000 16" preserveAspectRatio="none"><path fill="#a7adb2" d="M0 5H860L1000 8L860 11H0Z"/></svg>
+</div>
+
+<main>
+  <a class="principal in" href="https://wa.me/5511927404008?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20da%20Auto%20Joias%20e%20quero%20saber%20dos%20carros%20dispon%C3%ADveis." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.1 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+    <span class="t"><b>Quero comprar um clássico</b><small>Chamar no WhatsApp</small></span>
+    <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+
+  <ul class="lista" aria-label="Mais links">
+    <li class="in"><a class="linha" href="https://wa.me/5511927404008?text=Ol%C3%A1!%20Tenho%20um%20cl%C3%A1ssico%20e%20quero%20vender%20ou%20consignar%20com%20a%20Auto%20Joias." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5.5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.5L21 13v4a1 1 0 0 1-1 1h-1.5M3 13v4a1 1 0 0 0 1 1h1.5M3 13h18M8.5 18h7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+      <span class="t"><b>Vender ou consignar meu carro</b><small>Avaliação pelo WhatsApp</small></span>
+      <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a></li>
+    <li class="in"><a class="linha" href="https://www.instagram.com/auto.joias/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      <span class="t"><b>Ver o estoque</b><small>@auto.joias no Instagram</small></span>
+      <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a></li>
+    <li class="in"><div class="linha breve" aria-disabled="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9h16M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9M9 20v-6h6v6"/></svg>
+      <span class="t"><b>Loja Auto Joias</b><small>Produtos para quem ama carro antigo</small></span>
+      <span class="etq">Em breve</span>
+    </div></li>
+  </ul>
+
+  <footer class="in">
+    <p class="pg">Pix, até 18x no cartão ou troca por antigo</p>
+    <p>São Paulo, com envio para todo o Brasil</p>
+  </footer>
+</main>
+</body>
+</html>
