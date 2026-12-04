@@ -1,0 +1,11 @@
+# Auto Joias: a página principal é o index.html (vence o default.php da Hostinger)
+DirectoryIndex index.html index.php
+
+# Sempre em https e sem www
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://autojoias.com.br%{REQUEST_URI} [L,R=301]
+
+# Tipo correto do manifesto do celular
+AddType application/manifest+json .webmanifest
